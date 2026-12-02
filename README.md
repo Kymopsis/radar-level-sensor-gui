@@ -1,48 +1,70 @@
-# Kymopsis 80 GHz Radar Level Sensor: GUI, protocol and user guide
+# Kymopsis 80 GHz Radar Level Sensor: configuration tools, protocol and user guide
 
-Windows configuration GUI, UART communication protocol notes, user guide and datasheets for the
+Two ways to read and configure the
 [Kymopsis 80 GHz Radar Level Sensor Development Kit](https://kymopsis.com/product/80-ghz-radar-level-sensor-development-kit/?utm_source=github&utm_medium=readme&utm_campaign=radar-level-sensor-gui)
-(76–81 GHz FMCW, 20 m and 60 m versions).
+(76–81 GHz FMCW, 20 m kit and 60 m complete unit):
 
-| 20 m kit: radar board + lens radome | 60 m kit: radar board + horn antenna + PTFE lens |
+| | Windows app | Browser tool |
+|---|---|---|
+| Get it | [`RadarLevelTool.exe` / zip from Releases](https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest) | [radar.kymopsis.com/level](https://radar.kymopsis.com/level/) |
+| Runs on | Windows 10/11, 64-bit, no install | Desktop Chrome or Edge (Web Serial), any OS |
+| UART (radar board, 3.3 V TTL) | Yes: distance, echo curve, settings, false-echo learning | Yes, same functions |
+| RS-485 Modbus RTU (60 m complete unit) | Yes: distance, level, fill %, register profiles | Yes, same functions |
+| Demo data without hardware | `RadarLevelTool.exe --demo` | "Demo data" button |
+| CSV export | Yes | Yes |
+
+![Windows app, UART mode with demo data](docs/images/tool-windows-uart.jpg)
+
+| 20 m kit: radar board + lens radome | 60 m complete unit: large lens, metal housing, display, RS-485 + 4–20 mA |
 |---|---|
-| ![20 m kit](docs/images/kit-20m.jpg) | ![60 m kit](docs/images/kit-60m.jpg) |
+| ![20 m kit](docs/images/kit-20m.jpg) | ![60 m complete unit](docs/images/kit-60m.jpg) |
 
 ## What is in this repository
 
-| Item | Where | Status |
-|---|---|---|
-| Configuration GUI for Windows (`RadarGUI.exe`) | [Releases](https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest) | v1.0.0 available |
-| UART communication protocol | [docs/protocol.md](docs/protocol.md) | In preparation |
-| User guide: wiring, first measurement, settings | [docs/user-guide.md](docs/user-guide.md) | Draft |
-| Datasheets (PDF) | [docs/datasheets/](docs/datasheets/) | Available |
+| Item | Where |
+|---|---|
+| Windows app (`RadarLevelTool.exe`, zip with profiles and quick start) | [Releases](https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest) |
+| Browser tool | [radar.kymopsis.com/level](https://radar.kymopsis.com/level/) |
+| Interfaces and RS-485 Modbus registers | [docs/protocol.md](docs/protocol.md) |
+| User guide: wiring, first measurement, settings | [docs/user-guide.md](docs/user-guide.md) |
+| Datasheets (PDF) | [docs/datasheets/](docs/datasheets/) |
 
 ## The two versions
 
-| | 20 m version | 60 m version |
+| | 20 m kit | 60 m complete unit |
 |---|---|---|
 | Frequency | 76–81 GHz FMCW | 76–81 GHz FMCW |
-| Antenna | PCB patch, 9 dBi, in a lens radome | Waveguide horn with PTFE lens |
+| Antenna | PCB patch, 9 dBi, in a lens radome | Large lens in the housing, 8° beam |
 | Range | 15 m typical, 20 m standard, up to 30 m with the lens radome | Up to 60 m |
-| Accuracy (measured) | ±2 mm | ±4 mm at any distance |
+| Accuracy (Kymopsis bench measurement) | ±2 mm | ±4 mm |
 | Blind zone | 6 cm | 6 cm |
-| Interface | UART0, 115200 baud | UART0, 115200 baud |
+| Outputs | UART0, 3.3 V, 115200 baud | RS-485 Modbus RTU, 4–20 mA, built-in display; board UART inside when not potted |
+| Supply | 3.3 V | 15–28 VDC |
 
-Accuracy values are Kymopsis bench measurements of the two kits. The 60 m version holds ±4 mm at any
-distance because its long-range waveform uses a narrower sweep bandwidth. Other figures are module maker
-datasheet values. Range and accuracy depend on mounting, target, vessel and scene.
+Accuracy values are Kymopsis bench measurements. The 60 m unit uses a long-range waveform with a narrower sweep
+bandwidth; setting a shorter maximum range improves accuracy over that shorter span. Range and accuracy depend on
+mounting, target, vessel and scene. Full figures are in the
+[datasheet](docs/datasheets/kymopsis-80ghz-radar-level-sensor-kit-datasheet.pdf).
 
 ## Quick start
 
-1. Connect the radar board's UART0 to the included USB-to-TTL adapter with Dupont wires, adapter set to
-   3.3 V logic (see the [user guide](docs/user-guide.md)).
-2. Download `RadarGUI.exe` from [Releases](https://github.com/Kymopsis/radar-level-sensor-gui/releases)
-   and check its SHA-256 against the release notes (v1.0.0:
-   `633fe765002f0d22892d71d6d2a64717e34a456c82952c2b9887372b261ed914`).
-3. Start the GUI, pick the adapter's COM port at 115200 baud and read the distance.
+**20 m kit (UART).** Set the included USB-to-TTL adapter to 3.3 V and wire TXD → RX0, RXD → TX0, GND → GND.
+Open the Windows app or the browser tool, choose *UART*, 115200 baud, and connect.
 
-Windows may show a SmartScreen warning because the GUI is not code-signed yet. Choose
-"More info" → "Run anyway" only if the SHA-256 matches the release notes.
+**60 m complete unit (RS-485).** Wire a USB-to-RS-485 adapter to the left pair (A, B) of the signal terminal
+block, power the unit from 15–28 VDC, choose *RS-485*, 9600 baud, 8N1, address 1, profile
+*Kymopsis 60 m complete unit*, and connect. No reply: swap A and B.
+
+Windows may show "Windows protected your PC" because the app is not code-signed: choose
+"More info" → "Run anyway" after checking the SHA-256 in the release notes. If no COM port appears for the
+20 m kit adapter, install the CH340 driver from the chip maker (wch-ic.com).
+
+## Other Modbus level transmitters
+
+The RS-485 mode is a plain Modbus RTU master. Pick function 03 or 04, the 32-bit word order (ABCD, CDAB, BADC,
+DCBA) and the registers in a profile, and it reads any Modbus level transmitter. In the Windows app, put a JSON
+profile in the `profiles` folder next to the exe (see `_example-my-transmitter.json` in the zip); in the browser
+tool, paste it under *Custom registers*.
 
 ## Use and compliance
 
@@ -50,7 +72,7 @@ Windows may show a SmartScreen warning because the GUI is not code-signed yet. C
   [Buyer Terms](https://kymopsis.com/devkit-buyer-confirmation/).
 - The level-measurement firmware is fixed. The kit is intended for level measurement **inside closed
   tanks and vessels**.
-- Firmware and GUI source code are not published. For custom firmware or modules in volume, use the
+- Firmware and app source code are not published. For custom firmware or modules in volume, use the
   [B2B form](https://kymopsis.com/b2b/?utm_source=github&utm_medium=readme&utm_campaign=radar-level-sensor-gui)
   or email support@kymopsis.com.
 
@@ -60,5 +82,5 @@ Open an [issue](https://github.com/Kymopsis/radar-level-sensor-gui/issues) or em
 
 ## License
 
-The GUI is provided free of charge for use with Kymopsis radar hardware. Documentation and images
+The tools are provided free of charge for use with Kymopsis radar hardware. Documentation and images
 © Kymopsis. All rights reserved unless stated otherwise.
