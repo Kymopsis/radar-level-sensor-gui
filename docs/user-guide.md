@@ -1,14 +1,25 @@
-# User guide (draft)
+# User guide
 
 ## In the box
 
-- Radar board with its antenna: lens radome (20 m kit) or horn antenna with PTFE lens (60 m kit)
-- USB-to-TTL serial adapter (CH340) with Dupont jumper wires
-- Download access: this repository (GUI, protocol notes, user guide, datasheets)
+- **20 m kit:** radar board with lens radome, USB-to-TTL serial adapter (CH340) with Dupont jumper wires.
+- **60 m complete unit:** radar board behind a large lens in a metal housing with display, RS-485 and
+  4–20 mA outputs, G1½ process thread. A USB-to-RS-485 adapter is not included.
+- Both: the Windows app and browser tool, protocol notes, this guide and the datasheet
+  ([repository home](../README.md)).
 
-## Wiring (UART)
+## Choose a tool
 
-Set the adapter's voltage jumper to **3.3 V**. Cross the data lines:
+| | Windows app | Browser tool |
+|---|---|---|
+| Start | Download the zip from [Releases](https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest), unzip, run `RadarLevelTool.exe` | Open [radar.kymopsis.com/level](https://radar.kymopsis.com/level/) in desktop Chrome or Edge |
+| Port | Pick the COM port from the list | Click *Connect…* and pick the port in the browser's dialog |
+
+Both have the same functions and a demo mode for a first look without hardware.
+
+## Wiring: 20 m kit (UART)
+
+Set the adapter's voltage jumper to **3.3 V** and cross the data lines:
 
 | Adapter | Radar board |
 |---|---|
@@ -16,21 +27,43 @@ Set the adapter's voltage jumper to **3.3 V**. Cross the data lines:
 | RXD | TX0 |
 | GND | GND |
 
-Pin names are printed on the board. On the 60 m board, TX0 and RX0 are pins 1 and 2 of the H1 header
-(2 × 8, 2.0 mm pitch).
+Power the board from 3.3 V on 3V3 (3.1–3.5 V), 135 mA typical, 600 mA max. Use a supply rated 1 A or more with
+ripple below 50 mV. Then choose *UART*, 115200 baud, and connect. The status turns green when the board answers.
 
-## Power
+## Wiring: 60 m complete unit (RS-485)
 
-- 20 m board: 3.3 V on 3V3 (3.1–3.5 V), 135 mA typical, 600 mA max. Use a supply rated 1 A or more with
-  ripple below 50 mV.
-- 60 m board: power is on the H2 header (5V_IN, 5V_EN, GND). Step-by-step wiring with photos will be
-  added here.
+![60 m complete unit wiring](images/wiring-60m-complete-unit.png)
 
-## First measurement
+- Supply: 15–28 VDC (24 VDC nominal) on the two-terminal power block.
+- Signal block, left pair: RS-485 A and B. Right pair: 4–20 mA output.
+- Cable entry M20 × 1.5; 0.75 mm² (AWG 18) wire recommended.
+
+Choose *RS-485*, 9600 baud, 8N1, address 1, profile *Kymopsis 60 m complete unit*, and connect. If the log shows
+"No or short reply", swap A and B, then check the baud rate and address set on the unit's display.
+
+Units supplied unpotted (the default) also keep the radar board's UART reachable inside the housing (pins 1 and 2
+of the H1 header, 2.0 mm pitch) for the full settings and echo curve.
+
+![Windows app, RS-485 mode with demo data](images/tool-windows-rs485.jpg)
+
+## First measurement (UART)
 
 1. Mount the antenna facing the surface to be measured, as close to the vessel centre as possible.
-2. Start `RadarGUI.exe`, choose the adapter's COM port, 115200 baud.
-3. Read the distance. Set the range, blind zone and offset for your vessel, then run false-echo learning
-   with the vessel empty or at a known level.
+2. Connect, then press *Read all settings from device*.
+3. Set the blind zone, the max range (a little more than the vessel height) and the sensor offset, then
+   *Apply*. A shorter max range gives a finer echo curve.
+4. With the vessel empty or at a known level, open *Learning* and run *Learn false echoes* so fixed
+   reflections (ladders, welds, inlets) are ignored.
+5. Watch the distance, the statistics and the trend; use *Export CSV* to keep a record.
 
-Screenshots of each step will be added with the first GUI release.
+![Browser tool with demo data](images/tool-browser-uart.jpg)
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| No COM port (Windows) | Install the CH340 driver (wch-ic.com) or the RS-485 adapter's driver, then refresh |
+| Browser shows no *Connect* dialog | Use desktop Chrome or Edge; Firefox and Safari do not support Web Serial |
+| UART: "No reply" | TX/RX crossed, adapter at 3.3 V, 115200 baud, board powered |
+| RS-485: "No or short reply" | Swap A/B, baud rate, address, 8N1 |
+| Distance jumps to a fixed point | Run false-echo learning; aim away from ladders and inlets |
