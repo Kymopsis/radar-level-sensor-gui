@@ -34,8 +34,9 @@ ripple below 50 mV. Then choose *UART*, 115200 baud, and connect. The status tur
 
 ![60 m complete unit wiring](images/wiring-60m-complete-unit.png)
 
-- Supply: 15–28 VDC (24 VDC nominal) on the two-terminal power block.
-- Signal block, left pair: RS-485 A and B. Right pair: 4–20 mA output.
+- Supply: 24 VDC nominal (22–24 VDC) on the two-terminal power block.
+- Signal block, left pair: RS-485, 485+ then 485− from left to right (485+ = A, 485− = B on most adapters).
+  Right pair: 4–20 mA output.
 - Cable entry M20 × 1.5; 0.75 mm² (AWG 18) wire recommended.
 
 The firmware is pre-flashed: for a first test, power the unit and set it up from the built-in display and keys,
