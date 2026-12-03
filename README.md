@@ -39,7 +39,7 @@ Two ways to read and configure the
 | Accuracy (Kymopsis bench measurement) | ±2 mm | ±4 mm |
 | Blind zone | 6 cm | 6 cm |
 | Outputs | UART0, 3.3 V, 115200 baud | RS-485 Modbus RTU, 4–20 mA, built-in display; board UART inside when not potted |
-| Supply | 3.3 V | 15–28 VDC |
+| Supply | 3.3 V | 24 VDC (22–24 VDC) |
 
 Accuracy values are Kymopsis bench measurements. The 60 m unit uses a long-range waveform with a narrower sweep
 bandwidth; setting a shorter maximum range improves accuracy over that shorter span. Range and accuracy depend on
@@ -51,8 +51,8 @@ mounting, target, vessel and scene. Full figures are in the
 **20 m kit (UART).** Set the included USB-to-TTL adapter to 3.3 V and wire TXD → RX0, RXD → TX0, GND → GND.
 Open the Windows app or the browser tool, choose *UART*, 115200 baud, and connect.
 
-**60 m complete unit (RS-485).** Wire a USB-to-RS-485 adapter to the left pair (A, B) of the signal terminal
-block, power the unit from 15–28 VDC, choose *RS-485*, 9600 baud, 8N1, address 1, profile
+**60 m complete unit (RS-485).** Wire a USB-to-RS-485 adapter to the left pair of the signal terminal block
+(485+ = A, 485− = B), power the unit from 24 VDC (22–24 VDC), choose *RS-485*, 9600 baud, 8N1, address 1, profile
 *Kymopsis 60 m complete unit*, and connect. No reply: swap A and B.
 
 Windows may show "Windows protected your PC" because the app is not code-signed: choose

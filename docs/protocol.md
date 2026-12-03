@@ -15,7 +15,7 @@ software is available on request at support@kymopsis.com.
 
 | Setting | Value |
 |---|---|
-| Interface | RS-485, two-wire, half duplex (left pair A, B of the signal terminal block) |
+| Interface | RS-485, two-wire, half duplex (left pair of the signal terminal block: 485+ = A, 485− = B) |
 | Baud rate | 9600 default; 38400 or 115200 selectable on the unit |
 | Format | 8 data bits, no parity, 1 stop bit |
 | Address | 1 by default, range 1–247; 0 is broadcast |
