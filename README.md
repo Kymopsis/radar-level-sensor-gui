@@ -15,7 +15,7 @@ Two ways to read and configure the
 
 ![Windows app, UART mode with demo data](docs/images/tool-windows-uart.jpg)
 
-| 20 m kit: radar board + lens radome | 60 m complete unit: large lens, metal housing, display, RS-485 + 4–20 mA |
+| 20 m kit: radar board + lens radome | 60 m complete unit: large lens, aluminium housing, display, RS-485 + 4–20 mA |
 |---|---|
 | ![20 m kit](docs/images/kit-20m.jpg) | ![60 m complete unit](docs/images/kit-60m.jpg) |
 

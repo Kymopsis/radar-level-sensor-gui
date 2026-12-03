@@ -3,7 +3,7 @@
 ## In the box
 
 - **20 m kit:** radar board with lens radome, USB-to-TTL serial adapter (CH340) with Dupont jumper wires.
-- **60 m complete unit:** radar board behind a large lens in a metal housing with display, RS-485 and
+- **60 m complete unit:** radar board behind a large lens in an aluminium-alloy housing with display, RS-485 and
   4–20 mA outputs, G1½ process thread. A USB-to-RS-485 adapter is not included.
 - Both: the Windows app and browser tool, protocol notes, this guide and the datasheet
   ([repository home](../README.md)).
@@ -38,7 +38,8 @@ ripple below 50 mV. Then choose *UART*, 115200 baud, and connect. The status tur
 - Signal block, left pair: RS-485 A and B. Right pair: 4–20 mA output.
 - Cable entry M20 × 1.5; 0.75 mm² (AWG 18) wire recommended.
 
-Choose *RS-485*, 9600 baud, 8N1, address 1, profile *Kymopsis 60 m complete unit*, and connect. If the log shows
+The firmware is pre-flashed: for a first test, power the unit and set it up from the built-in display and keys,
+no PC needed. To read it from a PC, choose *RS-485*, 9600 baud, 8N1, address 1, profile *Kymopsis 60 m complete unit*, and connect. If the log shows
 "No or short reply", swap A and B, then check the baud rate and address set on the unit's display.
 
 Units supplied unpotted (the default) also keep the radar board's UART reachable inside the housing (pins 1 and 2
