@@ -76,6 +76,13 @@ tool, paste it under *Custom registers*.
   [B2B form](https://kymopsis.com/b2b/?utm_source=github&utm_medium=readme&utm_campaign=radar-level-sensor-gui)
   or email support@kymopsis.com.
 
+## Radar calculators
+
+Free browser calculators with live plots, useful when you plan a level measurement:
+
+- [FMCW radar calculator](https://kymopsis.com/tools/fmcw-radar-calculator/?utm_source=github&utm_medium=readme&utm_campaign=radar-level-sensor-gui): range resolution and maximum range from the sweep bandwidth and sampling.
+- [Radar range equation calculator](https://kymopsis.com/tools/radar-range-equation-calculator/?utm_source=github&utm_medium=readme&utm_campaign=radar-level-sensor-gui): echo level and SNR against distance for a given target.
+
 ## Support
 
 Open an [issue](https://github.com/Kymopsis/radar-level-sensor-gui/issues) or email support@kymopsis.com.
