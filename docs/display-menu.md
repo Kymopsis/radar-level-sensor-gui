@@ -41,7 +41,7 @@ gives a strong, narrow peak. Press the left key again to return.
 
 **A reading that jumps to a large value when something is very close.** Echoes inside the blind zone (0.8 m by
 default) are ignored. With a target that close, the unit can pick a weak far echo instead. Point it at a target
-farther away and hold it there. The reading settles on the new distance after the Damping time (2 s by default).
+farther away and hold it there. The reading settles on the new distance after the Damping time. That is 2 s by default, and you can change it under **Basic → Damping**.
 
 ## Main menu
 
