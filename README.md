@@ -27,6 +27,7 @@ Two ways to read and configure the
 | Browser tool | [radar.kymopsis.com/level](https://radar.kymopsis.com/level/) |
 | Interfaces and RS-485 Modbus registers | [docs/protocol.md](docs/protocol.md) |
 | User guide: wiring, first measurement, settings | [docs/user-guide.md](docs/user-guide.md) |
+| 60 m complete unit: display menus and keys, with screen photos | [docs/display-menu.md](docs/display-menu.md) |
 | Datasheets (PDF) | [docs/datasheets/](docs/datasheets/) |
 
 ## The two versions
