@@ -40,7 +40,7 @@ ripple below 50 mV. Then choose *UART*, 115200 baud, and connect. The status tur
 - Cable entry M20 × 1.5; 0.75 mm² (AWG 18) wire recommended.
 
 The firmware is pre-flashed: for a first test, power the unit and set it up from the built-in display and keys,
-no PC needed. To read it from a PC, choose *RS-485*, 9600 baud, 8N1, address 1, profile *Kymopsis 60 m complete unit*, and connect. If the log shows
+no PC needed. Every screen and key is shown in [Display and keys](display-menu.md). To read it from a PC, choose *RS-485*, 9600 baud, 8N1, address 1, profile *Kymopsis 60 m complete unit*, and connect. If the log shows
 "No or short reply", swap A and B, then check the baud rate and address set on the unit's display.
 
 Units supplied unpotted (the default) also keep the radar board's UART reachable inside the housing (pins 1 and 2
