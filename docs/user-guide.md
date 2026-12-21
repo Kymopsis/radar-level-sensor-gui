@@ -44,8 +44,8 @@ no PC needed. Every screen and key is shown in [Display and keys](display-menu.m
 "No or short reply", swap A and B, then check the baud rate and address set on the unit's display.
 
 Units supplied unpotted (the default) also give access to the radar module's own UART for the full settings and
-echo curve: take the module out of the housing, power it from 5 V with BOOT1 grounded, and wire a 3.3 V USB-TTL
-adapter to TX0/RX0/GND at 115200 baud. Step by step with photos:
+echo curve: take the module out of the housing, power it from 5 V with BOOT1 grounded, and wire a USB-TTL adapter
+(TXD, RXD and GND only) to TX0/RX0/GND at 115200 baud. Step by step with photos:
 [Radar module UART on the bench](display-menu.md#radar-module-uart-on-the-bench).
 
 ![Windows app, RS-485 mode with demo data](images/tool-windows-rs485.jpg)

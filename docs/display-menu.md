@@ -137,7 +137,7 @@ housing, not on the display board: see [Radar module UART on the bench](#radar-m
 The radar module's UART gives the full settings and the echo curve in *UART* mode. It is meant for bench work with
 the module out of the housing; in normal use, read the unit over RS-485.
 
-![Radar module out of the housing, powered from a 5 V bench supply, USB-TTL adapter on the left](images/uart/bench-setup.jpg)
+![Radar module out of the housing, powered from a 5 V bench supply, USB-TTL adapter (TX, RX, GND only) on the left](images/uart/bench-setup.jpg)
 
 1. Switch off the 24 V supply, open the housing and unplug the radar module (with the lens) from the base board.
    The base board shares the module's UART, so the module must run on its own.
@@ -154,8 +154,8 @@ the module out of the housing; in normal use, read the unit over RS-485.
 
    ![Back of the radar module: H1 (UART, BOOT1) and H2 (5 V power)](images/uart/radar-module-headers.jpg)
 
-   Set the USB-TTL adapter to 3.3 V. Do not connect its 5 V or 3.3 V pin to the module. If the module still does
-   not start, also tie 5V_EN (H2 pin 2) to 5 V.
+   Only TXD, RXD and a common GND go to the adapter. Leave the adapter's 3.3 V and 5 V pins unconnected: the
+   module runs from the 5 V supply. If the module still does not start, also tie 5V_EN (H2 pin 2) to 5 V.
 3. Ground BOOT1 first, then switch the 5 V supply on (power-cycle it if BOOT1 was connected later).
 4. Open the Windows app or the [browser tool](https://radar.kymopsis.com/level/), choose *UART*, 115200 baud, the
    adapter's COM port, and connect. Distance and the echo curve update within a second.
