@@ -163,14 +163,14 @@ the module out of the housing; in normal use, read the unit over RS-485.
 
    Windows app (RadarLevelTool.exe), *UART* mode:
 
-   ![Windows app in UART mode: distance, echo curve and settings tabs](images/tool-windows-uart.jpg)
+   ![Windows app in UART mode, live data from the same radar module, ceiling 3.05 m away](images/uart/windows-uart-live.jpg)
 
    Browser tool ([radar.kymopsis.com/level](https://radar.kymopsis.com/level/), Chrome or Edge), *UART* mode:
 
    ![Browser tool in UART mode, live data from a 60 m unit's radar module pointed at a ceiling 3.05 m away](images/uart/browser-uart-live.jpg)
 
-   Both tools show the same reading, echo curve and settings. The Windows screenshot uses demo data; the browser
-   screenshot is live data from the module on our bench, pointed at the ceiling.
+   Both tools show the same reading, echo curve and settings. Both screenshots are live data from the module on our
+   bench, pointed at the ceiling.
 5. When you are done, remove the jumper wires and plug the module back into the base board before closing the
    housing.
 
