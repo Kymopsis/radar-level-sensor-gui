@@ -43,8 +43,10 @@ The firmware is pre-flashed: for a first test, power the unit and set it up from
 no PC needed. Every screen and key is shown in [Display and keys](display-menu.md). To read it from a PC, choose *RS-485*, 9600 baud, 8N1, address 1, profile *Kymopsis 60 m complete unit*, and connect. If the log shows
 "No or short reply", swap A and B, then check the baud rate and address set on the unit's display.
 
-Units supplied unpotted (the default) also keep the radar board's UART reachable inside the housing (pins 1 and 2
-of the H1 header, 2.0 mm pitch) for the full settings and echo curve.
+Units supplied unpotted (the default) also give access to the radar module's own UART for the full settings and
+echo curve: take the module out of the housing, power it from 5 V with BOOT1 grounded, and wire a 3.3 V USB-TTL
+adapter to TX0/RX0/GND at 115200 baud. Step by step with photos:
+[Radar module UART on the bench](display-menu.md#radar-module-uart-on-the-bench).
 
 ![Windows app, RS-485 mode with demo data](images/tool-windows-rs485.jpg)
 

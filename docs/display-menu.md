@@ -130,4 +130,46 @@ back to factory values, and the language back to Chinese.
 
 The RS-485 terminals work with the Windows app and the browser tool in *RS-485* mode. See
 [Choose a tool](user-guide.md#choose-a-tool). The radar board's own UART sits on the radar module inside the
-housing, not on the display board. A separate page with photos and the pinout will follow.
+housing, not on the display board: see [Radar module UART on the bench](#radar-module-uart-on-the-bench).
+
+## Radar module UART on the bench
+
+The radar module's UART gives the full settings and the echo curve in *UART* mode. It is meant for bench work with
+the module out of the housing; in normal use, read the unit over RS-485.
+
+![Radar module out of the housing, powered from a 5 V bench supply, USB-TTL adapter on the left](images/uart/bench-setup.jpg)
+
+1. Switch off the 24 V supply, open the housing and unplug the radar module (with the lens) from the base board.
+   The base board shares the module's UART, so the module must run on its own.
+2. Wire the module's two headers on its back (2.0 mm pitch, use 2.0 mm jumper wires):
+
+   | Header pin | Signal | Connect to |
+   |---|---|---|
+   | H2 pins 5–8 | 5V_IN | 5 V bench supply + |
+   | H2 pin 1, 3 or 4 | GND | 5 V supply − |
+   | H1 pin 9 | BOOT1 | GND (required, the module does not start without it) |
+   | H1 pin 1 | TX0 | RXD of the USB-TTL adapter |
+   | H1 pin 2 | RX0 | TXD of the USB-TTL adapter |
+   | H1 pin 15 | GND | GND of the USB-TTL adapter |
+
+   ![Back of the radar module: H1 (UART, BOOT1) and H2 (5 V power)](images/uart/radar-module-headers.jpg)
+
+   Set the USB-TTL adapter to 3.3 V. Do not connect its 5 V or 3.3 V pin to the module. If the module still does
+   not start, also tie 5V_EN (H2 pin 2) to 5 V.
+3. Ground BOOT1 first, then switch the 5 V supply on (power-cycle it if BOOT1 was connected later).
+4. Open the Windows app or the [browser tool](https://radar.kymopsis.com/level/), choose *UART*, 115200 baud, the
+   adapter's COM port, and connect. Distance and the echo curve update within a second.
+   No data at all: swap TXD and RXD, then check that BOOT1 is grounded and the module was power-cycled.
+
+   Windows app (RadarLevelTool.exe), *UART* mode:
+
+   ![Windows app in UART mode: distance, echo curve and settings tabs](images/tool-windows-uart.jpg)
+
+   Browser tool ([radar.kymopsis.com/level](https://radar.kymopsis.com/level/), Chrome or Edge), *UART* mode:
+
+   ![Browser tool in UART mode: distance, echo curve and settings tabs](images/tool-browser-uart.jpg)
+
+   Both tools show the same reading, echo curve and settings. The screenshots use demo data.
+5. When you are done, remove the jumper wires and plug the module back into the base board before closing the
+   housing.
+
