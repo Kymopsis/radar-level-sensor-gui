@@ -1,7 +1,7 @@
 # 60 m complete unit: display and keys
 
 This guide covers the built-in display and the four keys of the 60 m complete unit. Every screen below was
-photographed on a production unit. The menu text on screen comes from the maker's firmware and has a few
+photographed on a production unit. The menu text on screen comes from the unit's firmware and has a few
 spelling mistakes, such as "Adjusetment", "Hight" and "Blacklight". This guide shows them as they appear on
 screen.
 
@@ -55,7 +55,7 @@ Press **ENT** on the measurement screen. The menu has five entries:
 | **Display** | What the main number shows, units, language, contrast, backlight |
 | **Advanced** | False-echo learning, RS-485 baud rate, output selection (RS-485 or 4–20 mA) and more |
 | **Service** | Diagnostics: history of readings and temperature, echo records |
-| **Expert** | Maker settings. Password protected and not needed for normal use |
+| **Expert** | Factory-level settings. Password protected and not needed for normal use |
 
 ## Basic menu
 
